@@ -1,0 +1,668 @@
+
+/* ========================================
+   GLOBAL STYLES
+   ======================================== */
+
+/*
+    CSS custom properties store reusable values.
+    They help maintain a consistent visual identity.
+
+    The :root selector makes these variables
+    available throughout the stylesheet.
+*/
+
+:root {
+    --background: #f5f0e6;
+    --olive: #394a34;
+    --dark-olive: #303e2d;
+    --taupe: #756d5e;
+    --body-text: #514c42;
+    --sand: #dfc9ad;
+    --white: #ffffff;
+
+    --heading-font: Georgia, "Times New Roman", serif;
+    --body-font: Arial, Helvetica, sans-serif;
+}
+
+
+/*
+    The universal selector targets every element.
+
+    border-box includes padding and borders
+    within an element's specified dimensions.
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--body-text);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   PROJECT INTRODUCTION
+   ======================================== */
+
+/*
+    We reduced the header's vertical padding
+    to make the game visible sooner.
+
+    max-width limits the container's width.
+
+    Automatic horizontal margins center it.
+*/
+
+#projectIntro {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px 12px;
+    text-align: center;
+}
+
+
+/*
+    A class selector begins with a period.
+
+    Classes can be reused across multiple
+    HTML elements.
+*/
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--taupe);
+    margin: 0 0 4px;
+}
+
+
+.developerName {
+    font-family: var(--heading-font);
+    font-size: 24px;
+    color: var(--olive);
+    margin: 0 0 12px;
+}
+
+
+/*
+    clamp() creates responsive font sizes.
+
+    It accepts a minimum, preferred
+    and maximum value.
+
+    vw represents a percentage of the
+    browser viewport's width.
+*/
+
+h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--dark-olive);
+    margin: 0 0 6px;
+}
+
+
+.subtitle {
+    font-family: var(--heading-font);
+    font-size: clamp(16px, 2vw, 20px);
+    font-style: italic;
+    color: var(--taupe);
+    margin: 0 0 10px;
+}
+
+
+.techStack {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--olive);
+    margin: 0;
+}
+
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+
+/*
+    The game has its own centered container.
+
+    Reducing padding and margins helps keep
+    the interactive elements within the
+    initial browser viewport.
+*/
+
+#game {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 20px 30px;
+    text-align: center;
+}
+
+
+/* ========================================
+   GAME INTRODUCTION
+   ======================================== */
+
+#gameIntro {
+    margin-bottom: 12px;
+}
+
+
+#gameResult {
+    font-family: var(--heading-font);
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: var(--olive);
+    margin: 4px 0 8px;
+}
+
+
+/*
+    Instructions use a darker text color
+    to improve readability.
+
+    Players should immediately understand
+    how to interact with the game.
+*/
+
+.gameInstructions {
+    font-size: 14px;
+    color: var(--body-text);
+    margin: 2px 0;
+}
+
+
+/* ========================================
+   SCOREBOARD
+   ======================================== */
+
+/*
+    Flexbox arranges elements along an axis.
+
+    justify-content controls horizontal alignment
+    in this row-based layout.
+
+    align-items controls vertical alignment.
+
+    gap controls spacing between elements.
+*/
+
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 12px 0 18px;
+}
+
+
+.score {
+    min-width: 80px;
+}
+
+
+.scoreLabel {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--taupe);
+    margin: 0;
+}
+
+
+/*
+    Multiple selectors separated by commas
+    can share the same CSS declarations.
+*/
+
+#humanScore,
+#computerScore {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--olive);
+}
+
+
+.versus {
+    font-family: var(--heading-font);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--taupe);
+}
+
+
+/* ========================================
+   PLAYER CHOICE BUTTONS
+   ======================================== */
+
+/*
+    CSS Grid creates three equal columns.
+
+    repeat() avoids writing the same
+    column definition multiple times.
+
+    The fr unit represents a fraction
+    of the available space.
+
+    minmax(0, 1fr) allows each column
+    to shrink without overflowing.
+*/
+
+#gameButtons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0 auto 12px;
+}
+
+
+/*
+    Each choice is an actual HTML button.
+
+    A subtle border and background make
+    the photographs look more interactive.
+
+    cursor: pointer displays a hand cursor
+    when hovering over an available choice.
+
+    overflow: hidden prevents the image
+    from extending beyond the button.
+*/
+
+.choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+    background-color: var(--background);
+    color: var(--dark-olive);
+    font-family: var(--heading-font);
+    font-size: 21px;
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+
+/*
+    aspect-ratio establishes consistent
+    landscape proportions for all photographs.
+
+    A ratio of 4 / 3 means the image area
+    is wider than it is tall.
+
+    object-fit: cover preserves the original
+    image proportions while filling the area.
+
+    object-position: center centers the image
+    within its available space.
+
+    Some cropping may occur when the original
+    photograph has different proportions.
+*/
+
+.choice img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/*
+    The text label remains centered
+    underneath each photograph.
+*/
+
+.choice span {
+    display: block;
+    width: 100%;
+    padding: 8px 0;
+}
+
+
+/* ========================================
+   BUTTON INTERACTIONS
+   ======================================== */
+
+/*
+    Pseudo-classes describe an element's state.
+
+    :hover applies when the pointer is
+    positioned over the element.
+
+    :not(:disabled) prevents the effect
+    from activating after the game ends.
+
+    The movement, shadow and color changes
+    provide visual feedback to the player.
+*/
+
+.choice:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: var(--olive);
+    box-shadow: 0 6px 16px rgba(57, 74, 52, 0.18);
+    background-color: var(--olive);
+    color: var(--white);
+}
+
+
+/*
+    :active applies while the button
+    is being pressed.
+*/
+
+.choice:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+
+/*
+    :focus-visible provides a visible
+    outline during keyboard navigation.
+*/
+
+.choice:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+}
+
+
+/*
+    JavaScript disables the choice buttons
+    when either player reaches two points.
+
+    CSS visually communicates that state
+    by reducing their opacity.
+*/
+
+.choice:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+
+/* ========================================
+   GAME RULES
+   ======================================== */
+
+/*
+    These rules provide a quick reference
+    for players unfamiliar with the game.
+*/
+
+.gameRules {
+    font-size: 12px;
+    color: var(--taupe);
+    margin: 10px 0 16px;
+}
+
+
+/* ========================================
+   PLAYER SELECTIONS
+   ======================================== */
+
+/*
+    JavaScript inserts the selected choices
+    into these HTML elements.
+
+    flex-wrap allows the content to wrap
+    when there is insufficient space.
+*/
+
+#selections {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 30px;
+    font-size: 14px;
+    color: var(--body-text);
+}
+
+
+#selections p {
+    margin: 0;
+}
+
+
+/* ========================================
+   ROUND ANNOUNCEMENTS
+   ======================================== */
+
+/*
+    min-height reserves space for the result.
+
+    This reduces layout movement when
+    JavaScript inserts an announcement.
+*/
+
+#announcements {
+    min-height: 32px;
+    margin: 4px 0 10px;
+}
+
+
+#roundResult {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    color: var(--olive);
+    margin: 0;
+}
+
+
+/* ========================================
+   RESET BUTTON
+   ======================================== */
+
+#resetButton {
+    background-color: var(--olive);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 10px 24px;
+    font-family: var(--body-font);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+
+#resetButton:hover {
+    background-color: var(--dark-olive);
+}
+
+
+#resetButton:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   ABOUT THE PROJECT
+   ======================================== */
+
+/*
+    The project description now appears
+    underneath the interactive game.
+
+    This improves visual hierarchy by
+    prioritizing gameplay.
+
+    max-width limits the paragraph length
+    for comfortable reading.
+*/
+
+#projectDescription {
+    max-width: 800px;
+    margin: 35px auto 0;
+    padding: 20px 30px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+#projectDescription h2 {
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: normal;
+    color: var(--olive);
+    margin: 0 0 18px;
+}
+
+
+#projectDescription p {
+    margin: 0 0 18px;
+}
+
+
+/* ========================================
+   PROJECT FOOTER
+   ======================================== */
+
+#projectFooter {
+    text-align: center;
+    padding: 20px 20px 30px;
+    color: var(--taupe);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+#projectFooter p {
+    margin: 4px 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/*
+    A media query applies CSS rules when
+    a specified condition is true.
+
+    These adjustments activate when the
+    viewport is 600 pixels wide or smaller.
+
+    We preserve all three choice columns
+    while reducing spacing and font sizes.
+*/
+
+@media (max-width: 600px) {
+
+    #projectIntro {
+        padding: 22px 15px 10px;
+    }
+
+    .developerName {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .techStack {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    #game {
+        padding: 15px 12px 25px;
+    }
+
+    .gameInstructions {
+        font-size: 13px;
+    }
+
+    #scoreboard {
+        gap: 20px;
+    }
+
+    #humanScore,
+    #computerScore {
+        font-size: 38px;
+    }
+
+    #gameButtons {
+        gap: 8px;
+    }
+
+    .choice {
+        font-size: 17px;
+    }
+
+    .choice span {
+        padding: 8px 0;
+    }
+
+    .gameRules {
+        font-size: 11px;
+    }
+
+    #selections {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    #roundResult {
+        font-size: 19px;
+    }
+
+    #projectDescription {
+        margin-top: 20px;
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+
+    #projectDescription h2 {
+        font-size: 26px;
+    }
+}
+
+
+/* ========================================
+   ACCESSIBILITY: REDUCED MOTION
+   ======================================== */
+
+/*
+    Some users prefer reduced animation.
+
+    This media query detects that preference
+    and removes unnecessary motion effects.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .choice,
+    #resetButton {
+        transition: none;
+    }
+
+    .choice:not(:disabled):hover,
+    .choice:not(:disabled):active {
+        transform: none;
+    }
+}

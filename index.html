@@ -1,256 +1,368 @@
-<!-- 
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rock Paper Scissors</title>
-</head>
-<body>
-    <h1>Rock Paper Scissors</h1>
-
-    <button class="choice">Rock</button>
-    <button class="choice">Paper</button>
-    <button class="choice">Scissors</button>
-
-    <p id="humanChoice"></p>
-
-    <script src="script.js"></script>
-</body>
-</html> -->
-<!DOCTYPE html>
-
-<!-- DOCTYPE: Declares that the document uses HTML5. -->
-
-<html lang="en">
-
-<!-- html: The root element of the HTML document. -->
-<!-- lang="en": Specifies English as the document's language. -->
 
 <head>
 
-    <!-- head: Contains metadata and webpage configuration. -->
-
+    <!-- Specifies the character encoding. -->
     <meta charset="UTF-8">
 
-    <!-- charset: Specifies the character encoding used
-         to display letters, numbers, and symbols. -->
-
+    <!-- Supports responsive layouts on different devices. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- viewport: Helps the webpage display correctly
-         on different screen sizes. -->
+    <!-- The title displayed in the browser tab. -->
+    <title>Rock. Paper. Scissors. | Farrah Isabelle Rios</title>
 
-    <!-- width=device-width: Matches the webpage width
-         to the device's screen width. -->
-
-    <!-- initial-scale=1.0: Sets the initial zoom to 100%. -->
-
-    <title>Rock Paper Scissors</title>
-
-    <!-- title: Displays the webpage name in the browser tab. -->
-
+    <!-- Connects our external CSS stylesheet. -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- link: Connects an external resource to the HTML. -->
-
-    <!-- rel: Specifies the relationship between the HTML
-         document and the linked resource. -->
-
-    <!-- href: Specifies the location of the linked file. -->
-
-    <!-- PURPOSE: Connect our future CSS stylesheet. -->
-
 </head>
 
 <body>
 
-    <!-- body: Contains the visible content of the webpage. -->
+    <!-- ========================================
+         PROJECT INTRODUCTION
+         ======================================== -->
+
+    <!-- The header is a semantic HTML element
+         that contains introductory content.
+
+         We have shortened this section to prioritize
+         the interactive game experience.
+
+         This design decision improves the user
+         experience by reducing unnecessary scrolling. -->
+
+    <header id="projectIntro">
+
+        <p class="eyebrow">
+            A CLASSIC GAME REIMAGINED BY
+        </p>
+
+        <p class="developerName">
+            Farrah Isabelle Rios
+        </p>
+
+        <!-- The h1 is the primary heading of the webpage. -->
+
+        <h1>Rock. Paper. Scissors.</h1>
+
+        <p class="subtitle">
+            A creative exploration of code and design.
+        </p>
+
+        <!-- Technologies and development tools
+             used throughout the project. -->
+
+        <p class="techStack">
+            HTML · CSS · JavaScript · Git · GitHub · VS Code
+        </p>
+
+    </header>
+
+
+    <!-- ========================================
+         INTERACTIVE GAME
+         ======================================== -->
+
+    <!-- The main element identifies the primary
+         content of the webpage. -->
 
     <main id="game">
 
-        <!-- main: Contains the primary content of the webpage. -->
+        <!-- GAME INTRODUCTION -->
 
-        <!-- id: A unique identifier assigned to an HTML element. -->
+        <section id="gameIntro">
 
-        <h1>Rock Paper Scissors</h1>
+            <p class="eyebrow">
+                HUMAN VS. MACHINE
+            </p>
 
-        <!-- h1: The highest-level heading on the webpage. -->
+            <!-- JavaScript dynamically updates this heading
+                 when a player wins or resets the game.
+
+                 The aria-live attribute allows assistive
+                 technologies to announce these changes. -->
+
+            <h2 id="gameResult" aria-live="polite">
+                Make your move.
+            </h2>
+
+            <!-- Clear instructions help users understand
+                 how to interact with the game immediately. -->
+
+            <p class="gameInstructions">
+                Select an image below to play against the machine.
+            </p>
+
+            <p class="gameInstructions">
+                First to two points wins.
+            </p>
+
+        </section>
 
 
-        <div id="scoreboard">
+        <!-- ========================================
+             SCOREBOARD
+             ======================================== -->
 
-            <!-- div: A container used to group HTML elements. -->
+        <!-- The aria-label provides an accessible
+             name for the scoreboard section. -->
 
-            <h2>Scoreboard</h2>
+        <section id="scoreboard" aria-label="Scoreboard">
 
-            <!-- h2: A second-level heading. -->
+            <!-- Both players use the same score class
+                 so they can share CSS styling.
 
-            <p>Human: <span id="humanScore">0</span></p>
-            <p>Computer: <span id="computerScore">0</span></p>
+                 Each score has a unique ID so JavaScript
+                 can update its value independently. -->
 
-            <!-- p: Creates a paragraph. -->
+            <div class="score">
 
-            <!-- span: An inline container used to isolate
-                 a specific portion of text. -->
+                <p class="scoreLabel">HUMAN</p>
 
-            <!-- Both scores initially display zero. -->
+                <span id="humanScore">00</span>
 
-            <!-- JavaScript will update the numbers inside
-                 the span elements as players earn points. -->
+            </div>
 
-            <!-- PURPOSE: Display the current score of
-                 both the human and computer players. -->
+            <span class="versus">vs.</span>
 
-        </div>
+            <div class="score">
 
+                <p class="scoreLabel">MACHINE</p>
+
+                <span id="computerScore">00</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             PLAYER CHOICE BUTTONS
+             ======================================== -->
+
+        <!-- Each button contains a photograph
+             and a visible text label.
+
+             Using actual button elements supports
+             mouse and keyboard interaction.
+
+             The src attribute specifies the image path.
+
+             The alt attribute provides alternative
+             text for the photograph.
+
+             The data-choice attribute stores the
+             exact value JavaScript needs to determine
+             which option the player selected.
+
+             JavaScript accesses this value through
+             the button.dataset.choice property.
+
+             All three buttons retain the choice class
+             used by our existing event listeners. -->
 
         <div id="gameButtons">
 
-            <button class="choice">Rock</button>
-            <button class="choice">Paper</button>
-            <button class="choice">Scissors</button>
+            <button
+                class="choice"
+                data-choice="Rock"
+                aria-label="Choose Rock"
+                type="button"
+            >
 
-            <!-- button: Creates a clickable HTML element. -->
+                <img
+                    src="images/rock.png"
+                    alt="A raw crystal resting on a wooden surface"
+                >
 
-            <!-- class: An attribute used to group elements
-                 under a shared identifier. -->
+                <span>Rock</span>
 
-            <!-- Multiple elements can share the same class. -->
+            </button>
 
-            <!-- JavaScript selects all three buttons using
-                 document.querySelectorAll(".choice"). -->
+            <button
+                class="choice"
+                data-choice="Paper"
+                aria-label="Choose Paper"
+                type="button"
+            >
 
-            <!-- JavaScript will attach event listeners
-                 to detect when each button is clicked. -->
+                <img
+                    src="images/paper.png"
+                    alt="An open newspaper resting on a wooden surface"
+                >
 
-            <!-- JavaScript will eventually disable these
-                 buttons when either player reaches two points. -->
+                <span>Paper</span>
 
-            <!-- PURPOSE: Allow the human player to select
-                 Rock, Paper, or Scissors. -->
+            </button>
+
+            <button
+                class="choice"
+                data-choice="Scissors"
+                aria-label="Choose Scissors"
+                type="button"
+            >
+
+                <img
+                    src="images/scissors.png"
+                    alt="Gardening shears with wooden handles"
+                >
+
+                <span>Scissors</span>
+
+            </button>
 
         </div>
 
+
+        <!-- ========================================
+             GAME RULES
+             ======================================== -->
+
+        <!-- These instructions remain visible throughout
+             the game so players can reference the rules.
+
+             This is static content because the rules
+             do not change during gameplay. -->
+
+        <p class="gameRules">
+            Rock beats scissors ·
+            Scissors beat paper ·
+            Paper beats rock
+        </p>
+
+
+        <!-- ========================================
+             PLAYER SELECTIONS
+             ======================================== -->
+
+        <!-- These paragraphs are initially empty.
+
+             JavaScript dynamically inserts the human
+             and machine selections after each round.
+
+             Their IDs remain unchanged to preserve
+             compatibility with our existing script. -->
 
         <div id="selections">
 
             <p id="humanChoice"></p>
+
             <p id="computerChoice"></p>
-
-            <!-- These paragraphs are initially empty because
-                 neither player has made a selection. -->
-
-            <!-- JavaScript will access these elements using
-                 document.getElementById(). -->
-
-            <!-- JavaScript will use textContent to update
-                 the text inside each paragraph. -->
-
-            <!-- PURPOSE: Display the choices made by
-                 the human and computer players. -->
 
         </div>
 
 
-        <div id="announcements">
+        <!-- ========================================
+             ROUND ANNOUNCEMENTS
+             ======================================== -->
+
+        <!-- JavaScript inserts the result of each round.
+
+             aria-live="polite" allows assistive technologies
+             to announce changes without unnecessarily
+             interrupting the user. -->
+
+        <div id="announcements" aria-live="polite">
 
             <p id="roundResult"></p>
 
-            <!-- PURPOSE: Display the outcome of each round. -->
-
-            <!-- Possible results:
-                 Human wins the round.
-                 Computer wins the round.
-                 It's a tie. -->
-
-
-            <h2 id="gameResult">Let's rumble!</h2>
-
-            <!-- This heading displays the initial game message. -->
-
-            <!-- JavaScript will update this heading when
-                 either player reaches two points. -->
-
-            <!-- The final winner will remain displayed
-                 until the reset button is clicked. -->
-
-            <!-- PURPOSE: Display the overall game status
-                 and announce the final winner. -->
-
         </div>
 
 
-        <button id="resetButton">Reset Game</button>
+        <!-- ========================================
+             RESET BUTTON
+             ======================================== -->
 
-        <!-- This button has a unique ID rather than
-             sharing the class "choice". -->
+        <!-- This button remains active throughout the game.
 
-        <!-- JavaScript will attach a separate event
-             listener to this button. -->
+             JavaScript resets both scores, clears previous
+             selections and announcements, and re-enables
+             the three choice buttons. -->
 
-        <!-- The reset button will remain active even
-             after the three choice buttons are disabled. -->
-
-        <!-- Clicking reset will eventually:
-             Reset both scores to zero.
-             Clear both player selections.
-             Clear the round result.
-             Enable the three choice buttons.
-             Restore the "Let's rumble!" message. -->
-
-        <!-- PURPOSE: Allow the player to start a new game. -->
+        <button id="resetButton" type="button">
+            Restart game
+        </button>
 
     </main>
 
 
+    <!-- ========================================
+         ABOUT THE PROJECT
+         ======================================== -->
+
+    <!-- We relocated the project description below
+         the interactive game.
+
+         This establishes a clearer visual hierarchy.
+
+         Visitors can immediately play the game and
+         subsequently learn about its development.
+
+         The section retains the projectDescription ID
+         so we can continue targeting it through CSS. -->
+
+    <section id="projectDescription">
+
+        <h2>About the Project</h2>
+
+        <p>
+            Developed as part of my technical preparation
+            for the Per Scholas AI Native Software Development
+            program, this project reimagines a timeless game
+            through modern web development and intentional
+            visual design.
+        </p>
+
+        <p>
+            Built using HTML, CSS and vanilla JavaScript,
+            the game incorporates randomized computer
+            selections, conditional logic, event listeners,
+            dynamic score tracking and DOM manipulation
+            to create an interactive human-versus-machine
+            experience.
+        </p>
+
+        <p>
+            Developed on macOS using Visual Studio Code,
+            version-controlled with Git and pushed to GitHub.
+            AI collaboration supported technical exploration,
+            troubleshooting, visual asset creation and design
+            refinement throughout the development process, enabling rapid iteration from ideation to implementation.
+        </p>
+
+    </section>
+
+
+    <!-- ========================================
+         PROJECT FOOTER
+         ======================================== -->
+
+    <!-- The footer is a semantic HTML element
+         containing closing information and credits. -->
+
+    <footer id="projectFooter">
+
+        <p>
+            Designed and developed by Farrah Isabelle Rios.
+        </p>
+
+       
+
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT CONNECTION
+         ======================================== -->
+
+    <!-- Placing the script at the bottom of the body
+         allows the browser to create the HTML elements
+         before JavaScript attempts to access them. -->
+
     <script src="script.js"></script>
 
-    <!-- script: Includes JavaScript in the HTML document. -->
-
-    <!-- src: Specifies the location of the JavaScript file. -->
-
-    <!-- The script element is placed at the bottom of
-         the body so that the HTML elements above it
-         are parsed before JavaScript executes. -->
-
-    <!-- PURPOSE: Connect the HTML structure to the
-         JavaScript functionality. -->
-
 </body>
+
 </html>
-
-<!-- STUDY NOTES:
-
-     HTML: HyperText Markup Language.
-     Provides the structure of a webpage.
-
-     CSS: Cascading Style Sheets.
-     Provides styling and visual presentation.
-
-     JavaScript:
-     Provides behavior, interactivity, and functionality.
-
-     Element:
-     An individual component of an HTML document.
-
-     Attribute:
-     Additional information or configuration provided
-     within an element's opening tag.
-
-     ID:
-     A unique identifier for an individual element.
-
-     Class:
-     A shared identifier that can be assigned to
-     multiple elements.
-
-     DOM: Document Object Model.
-     A representation of the HTML document as a tree
-     of objects that JavaScript can access and manipulate.
-
-     Comment:
-     Documentation that remains visible in the source
-     code but is not rendered on the webpage.
-
--->
