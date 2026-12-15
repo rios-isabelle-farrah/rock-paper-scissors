@@ -355,6 +355,118 @@ function updateScoreboard() {
 // Computer wins: Visible computer score increases by one.
 // Tie: Both visible scores remain unchanged.
 
+// ACTUAL RESULT: The live scoreboard worked as intended
+// during testing.
+
+
+// COMMIT 5: TWO POINTS TO WIN
+
+function twoPointsWin() {
+
+    if (humanScore >= 2 || computerScore >= 2) {
+
+        if (humanScore >= 2) {
+
+            document.getElementById("gameResult").textContent =
+                "You win the game!";
+
+        } else {
+
+            document.getElementById("gameResult").textContent =
+                "Computer wins the game!";
+        }
+
+        buttons.forEach((button) => {
+            button.disabled = true;
+        });
+
+        // console.log("Game over!");
+        // console.log("Final human score:", humanScore);
+        // console.log("Final computer score:", computerScore);
+    }
+}
+
+// twoPointsWin: The name of our custom function.
+
+// >= : Greater than or equal to comparison operator.
+
+// humanScore >= 2: Checks whether the human player's
+// score has reached or exceeded two points.
+
+// computerScore >= 2: Checks whether the computer
+// player's score has reached or exceeded two points.
+
+// || : Logical OR operator.
+
+// The outer if statement checks whether either player
+// has reached the winning score of two points.
+
+// Nested conditional: A conditional statement located
+// inside another conditional statement.
+
+// The inner if statement determines which player won
+// after the outer condition confirms the game is over.
+
+// We use >= instead of === as a defensive programming
+// practice so that the condition would still work if
+// a score somehow exceeded two points.
+
+// Defensive programming: Writing code that anticipates
+// unexpected conditions and handles them appropriately.
+
+// getElementById("gameResult"): Selects the HTML heading
+// responsible for displaying the overall game status.
+
+// textContent: Replaces the initial "Let's rumble!"
+// message with the appropriate winner announcement.
+
+// buttons.forEach(): Iterates through all three
+// Rock, Paper, and Scissors buttons.
+
+// disabled: A Boolean property of an HTML button
+// that controls whether the button can be interacted with.
+
+// true: A Boolean value representing a true condition.
+
+// false: A Boolean value representing a false condition.
+
+// button.disabled = true:
+// Disables the individual button.
+
+// button.disabled = false:
+// Enables the individual button.
+
+// We will use false when implementing the reset
+// functionality in Commit 6.
+
+// Our buttons NodeList only contains elements with
+// the class "choice".
+
+// The reset button does not have that class,
+// so it remains enabled.
+
+// The final scores and selections remain visible
+// because this function does not clear or reset them.
+
+// PURPOSE: Determine the overall winner, announce
+// the result, and prevent additional rounds after
+// either player reaches two points.
+
+
+// TESTING THE WINNING CONDITION:
+
+// DEBUGGING: The three commented console.log()
+// statements can be uncommented to verify that
+// the game ends with the correct final scores.
+
+// EXPECTED RESULT:
+// Human reaches two points: Human wins the game.
+// Computer reaches two points: Computer wins the game.
+// All three choice buttons become disabled.
+// The final scores remain visible.
+// The final selections remain visible.
+// The reset button remains enabled.
+
 // ACTUAL RESULT: Pending testing.
 
 
@@ -390,6 +502,8 @@ buttons.forEach((button) => {
         playRound(humanChoice, computerChoice);
 
         updateScoreboard();
+
+        twoPointsWin();
     });
 });
 
@@ -433,10 +547,16 @@ buttons.forEach((button) => {
 // updateScoreboard(): Calls our scoreboard function
 // after the score variables have been updated.
 
+// twoPointsWin(): Checks whether either player has
+// reached the winning score after the round is complete.
+
 // The order of our function calls is important.
 
 // We call playRound() before updateScoreboard()
 // so the scoreboard displays the newly calculated scores.
+
+// We call twoPointsWin() after updateScoreboard()
+// so the final score is displayed when the game ends.
 
 
 // ORDER OF EXECUTION:
@@ -449,7 +569,10 @@ buttons.forEach((button) => {
 // 6. Increment the appropriate score variable.
 // 7. Display the round result.
 // 8. Update the visible scoreboard.
+// 9. Check whether either player has reached two points.
+// 10. If a player has won, announce the overall winner
+//     and disable the three choice buttons.
 
-// PURPOSE: Execute one complete round of the game
-// and update the scoreboard whenever the human
-// player clicks a choice button.
+// PURPOSE: Execute one complete round of the game,
+// update the scoreboard, and determine whether
+// the game should end.
