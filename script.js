@@ -201,8 +201,8 @@ function playRound(humanChoice, computerChoice) {
 
     document.getElementById("roundResult").textContent = result;
 
-    console.log("Human score:", humanScore);
-    console.log("Computer score:", computerScore);
+    // console.log("Human score:", humanScore);
+    // console.log("Computer score:", computerScore);
 }
 
 // playRound(): Our custom function that determines
@@ -270,14 +270,90 @@ function playRound(humanChoice, computerChoice) {
 // and announce the round's outcome.
 
 
-// DEBUGGING: The two active console.log() statements
-// allow us to monitor the score variables before we
-// implement the live scoreboard in Commit 4.
+// DEBUGGING: We originally used two console.log()
+// statements to monitor the score variables before
+// implementing the live scoreboard.
 
 // EXPECTED RESULT:
 // Human wins: humanScore increases by one.
 // Computer wins: computerScore increases by one.
 // Tie: Neither score changes.
+
+// ACTUAL RESULT: Game logic and score variables
+// worked as intended during testing.
+
+// We commented out the console.log() statements
+// after successfully verifying the score variables.
+
+// We are now displaying the scores directly on the
+// webpage using our updateScoreboard() function.
+
+
+// COMMIT 4: LIVE SCOREBOARD
+
+function updateScoreboard() {
+    document.getElementById("humanScore").textContent = humanScore;
+
+    document.getElementById("computerScore").textContent = computerScore;
+}
+
+// updateScoreboard: The name of our custom function.
+
+// This function does not require parameters because
+// humanScore and computerScore are globally scoped
+// variables that the function can already access.
+
+// getElementById("humanScore"): Selects the HTML span
+// element responsible for displaying the human score.
+
+// getElementById("computerScore"): Selects the HTML span
+// element responsible for displaying the computer score.
+
+// textContent: Updates the text inside each HTML element.
+
+// JavaScript automatically converts the numerical
+// score values into text when assigning them to textContent.
+
+// DOM manipulation: Using JavaScript to access and
+// modify elements within an HTML document.
+
+// State: Information that represents the current
+// condition of an application.
+
+// Our score variables represent part of the game's state.
+
+// The scoreboard is the visual representation
+// of that state.
+
+// Updating a JavaScript variable does not automatically
+// update its corresponding HTML element.
+
+// We must explicitly update the DOM whenever
+// the score variables change.
+
+// Separation of concerns: Organizing code so that
+// different functions have distinct responsibilities.
+
+// playRound() handles game logic and score calculation.
+
+// updateScoreboard() handles displaying the scores.
+
+// Keeping these responsibilities separate makes our
+// code easier to understand, maintain, and reuse.
+
+// We will also reuse updateScoreboard() when we
+// implement the reset button in Commit 6.
+
+// PURPOSE: Synchronize the visible scoreboard with
+// the current values of our score variables.
+
+
+// TESTING THE LIVE SCOREBOARD:
+
+// EXPECTED RESULT:
+// Human wins: Visible human score increases by one.
+// Computer wins: Visible computer score increases by one.
+// Tie: Both visible scores remain unchanged.
 
 // ACTUAL RESULT: Pending testing.
 
@@ -312,6 +388,8 @@ buttons.forEach((button) => {
         outputText(humanChoice, computerChoice);
 
         playRound(humanChoice, computerChoice);
+
+        updateScoreboard();
     });
 });
 
@@ -352,6 +430,15 @@ buttons.forEach((button) => {
 // game logic function and passes both selections
 // so it can determine the winner.
 
+// updateScoreboard(): Calls our scoreboard function
+// after the score variables have been updated.
+
+// The order of our function calls is important.
+
+// We call playRound() before updateScoreboard()
+// so the scoreboard displays the newly calculated scores.
+
+
 // ORDER OF EXECUTION:
 
 // 1. Detect the human player's click.
@@ -361,6 +448,8 @@ buttons.forEach((button) => {
 // 5. Determine the winner of the round.
 // 6. Increment the appropriate score variable.
 // 7. Display the round result.
+// 8. Update the visible scoreboard.
 
 // PURPOSE: Execute one complete round of the game
-// whenever the human player clicks a choice button.
+// and update the scoreboard whenever the human
+// player clicks a choice button.
