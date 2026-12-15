@@ -1,3 +1,5 @@
+// COMMIT 1: HUMAN PLAYER SELECTION
+
 const buttons = document.querySelectorAll(".choice");
 
 // const: Declares a variable that cannot be reassigned.
@@ -341,8 +343,8 @@ function updateScoreboard() {
 // Keeping these responsibilities separate makes our
 // code easier to understand, maintain, and reuse.
 
-// We will also reuse updateScoreboard() when we
-// implement the reset button in Commit 6.
+// We now also reuse updateScoreboard() inside
+// our resetGame() function in Commit 6.
 
 // PURPOSE: Synchronize the visible scoreboard with
 // the current values of our score variables.
@@ -436,8 +438,8 @@ function twoPointsWin() {
 // button.disabled = false:
 // Enables the individual button.
 
-// We will use false when implementing the reset
-// functionality in Commit 6.
+// We now use false inside our resetGame() function
+// to restore the player's ability to play.
 
 // Our buttons NodeList only contains elements with
 // the class "choice".
@@ -467,8 +469,170 @@ function twoPointsWin() {
 // The final selections remain visible.
 // The reset button remains enabled.
 
+// ACTUAL RESULT: The human winning condition was
+// successfully tested. The human won at two points.
+
+// The computer winning condition and remaining
+// behaviors will be verified during final testing.
+
+// The reset button was not yet functional during
+// Commit 5 because its event listener had not
+// been implemented.
+
+
+// COMMIT 6: RESET GAME
+
+function resetGame() {
+
+    humanScore = 0;
+    computerScore = 0;
+
+    updateScoreboard();
+
+    document.getElementById("humanChoice").textContent = "";
+
+    document.getElementById("computerChoice").textContent = "";
+
+    document.getElementById("roundResult").textContent = "";
+
+    document.getElementById("gameResult").textContent =
+        "Let's rumble!";
+
+    buttons.forEach((button) => {
+        button.disabled = false;
+    });
+
+    // console.log("Game reset!");
+    // console.log("Human score:", humanScore);
+    // console.log("Computer score:", computerScore);
+}
+
+// resetGame: The name of our custom function.
+
+// This function restores the game to its initial state.
+
+// humanScore = 0:
+// Reassigns the human score variable to zero.
+
+// computerScore = 0:
+// Reassigns the computer score variable to zero.
+
+// Reassignment: Changing the value stored in
+// an existing variable.
+
+// We can reassign these variables because they
+// were originally declared using let.
+
+// We do not declare them again because the variables
+// already exist in the global scope.
+
+// updateScoreboard(): Calls our existing function
+// to display the newly reset score values.
+
+// Function reusability: The ability to call an existing
+// function whenever its functionality is needed.
+
+// We originally created updateScoreboard() to display
+// the scores after each round.
+
+// We can now reuse that same function to display
+// the scores after resetting the game.
+
+// DRY: Don't Repeat Yourself.
+
+// DRY is a programming principle that encourages
+// developers to avoid unnecessary duplication of code.
+
+// Reusing updateScoreboard() allows us to update
+// the scoreboard without duplicating its code.
+
+// If we ever change how our scoreboard works,
+// we only need to modify updateScoreboard().
+
+
+// CLEARING THE PREVIOUS ROUND:
+
+// "" : An empty string.
+
+// An empty string is a string containing zero characters.
+
+// Assigning an empty string to textContent removes
+// the visible text inside an HTML element.
+
+// We clear the humanChoice, computerChoice,
+// and roundResult elements individually.
+
+// We are clearing their text content without
+// removing the HTML elements themselves.
+
+// This allows those elements to be reused
+// when the next game begins.
+
+// We do not reuse outputText() for this operation
+// because outputText() adds descriptive prefixes
+// to the selections.
+
+// For example, outputText("", "") would display:
+
+// You chose:
+// Computer chose:
+
+// We want those elements to be completely empty
+// when the game is reset.
+
+
+// RESTORING THE GAME ANNOUNCEMENT:
+
+// We assign "Let's rumble!" to the textContent
+// of the gameResult element.
+
+// This restores the original announcement that
+// appears when the webpage first loads.
+
+
+// RE-ENABLING THE CHOICE BUTTONS:
+
+// buttons.forEach(): Iterates through all three
+// choice buttons in our NodeList.
+
+// button.disabled = false:
+// Restores the player's ability to click each button.
+
+// This reverses the disabled state established
+// by our twoPointsWin() function.
+
+// The existing event listeners remain attached
+// to the buttons when they are disabled.
+
+// Therefore, we do not need to create new event
+// listeners when the buttons are re-enabled.
+
+// PURPOSE: Restore the game's initial state
+// without requiring the webpage to be refreshed.
+
+
+// TESTING THE RESET FUNCTION:
+
+// DEBUGGING: The three commented console.log()
+// statements can be uncommented to verify that
+// resetGame() executes and resets both score variables.
+
+// EXPECTED RESULT:
+// Human score returns to zero.
+// Computer score returns to zero.
+// Both visible scores return to zero.
+// Both previous selections disappear.
+// The previous round result disappears.
+// "Let's rumble!" is displayed.
+// All three choice buttons are enabled.
+// A new game can begin immediately.
+// The reset button works during an active game.
+// The reset button works after a game has ended.
+
 // ACTUAL RESULT: Pending testing.
 
+
+// CHOICE BUTTON EVENT LISTENERS
 
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -559,7 +723,7 @@ buttons.forEach((button) => {
 // so the final score is displayed when the game ends.
 
 
-// ORDER OF EXECUTION:
+// ORDER OF EXECUTION FOR A ROUND:
 
 // 1. Detect the human player's click.
 // 2. Capture the human player's selection.
@@ -576,3 +740,131 @@ buttons.forEach((button) => {
 // PURPOSE: Execute one complete round of the game,
 // update the scoreboard, and determine whether
 // the game should end.
+
+
+// COMMIT 6: RESET BUTTON EVENT LISTENER
+
+const resetButton = document.getElementById("resetButton");
+
+// resetButton: Stores a reference to the HTML
+// button responsible for resetting the game.
+
+// getElementById("resetButton"): Selects the HTML
+// element with the unique ID "resetButton".
+
+// We use const because the reference to this
+// HTML element does not need to be reassigned.
+
+
+// console.log(resetButton);
+
+// DEBUGGING: This statement can be uncommented
+// to verify that JavaScript selected the reset button.
+
+// EXPECTED RESULT: The reset button HTML element.
+
+// ACTUAL RESULT: Independent console test not yet performed.
+
+
+resetButton.addEventListener("click", resetGame);
+
+// addEventListener(): Attaches an event listener
+// to our reset button.
+
+// "click": Specifies the event that triggers
+// the reset functionality.
+
+// resetGame: A reference to our resetGame function.
+
+// Function reference: Passing a function itself
+// so that it can be executed later.
+
+// Function invocation: Executing a function
+// by including parentheses after its name.
+
+// resetGame is a function reference.
+
+// resetGame() is a function invocation.
+
+// We pass resetGame without parentheses because
+// we want the browser to execute the function
+// when the reset button is clicked.
+
+// If we passed resetGame() instead, JavaScript
+// would execute the function immediately while
+// setting up the event listener.
+
+// Our reset button has its own independent
+// event listener.
+
+// It is not included in the NodeList containing
+// the three choice buttons.
+
+// Therefore, disabling the choice buttons
+// does not disable the reset button.
+
+// This allows the human player to reset the
+// game at any point during gameplay or after
+// either player has won.
+
+
+// ORDER OF EXECUTION FOR RESETTING THE GAME:
+
+// 1. Detect a click on the reset button.
+// 2. Execute the resetGame() function.
+// 3. Reset both score variables to zero.
+// 4. Update the visible scoreboard.
+// 5. Clear both players' previous selections.
+// 6. Clear the previous round result.
+// 7. Restore the "Let's rumble!" announcement.
+// 8. Re-enable all three choice buttons.
+// 9. Wait for the human player's next selection.
+
+// PURPOSE: Allow the player to start a new game
+// without refreshing the webpage.
+
+
+// FINAL APPLICATION STRUCTURE:
+
+// random():
+// Generates the computer player's selection.
+
+// outputText():
+// Displays both players' selections.
+
+// playRound():
+// Determines the round winner and updates the scores.
+
+// updateScoreboard():
+// Synchronizes the visible scoreboard with game state.
+
+// twoPointsWin():
+// Determines the overall winner and ends the game.
+
+// resetGame():
+// Restores the game to its initial state.
+
+// Choice button event listeners:
+// Initiate individual rounds of gameplay.
+
+// Reset button event listener:
+// Initiates the reset functionality.
+
+
+// PROGRAMMING PARADIGM:
+
+// Event-driven programming: A programming paradigm
+// in which the execution of code is driven by events,
+// such as mouse clicks or keyboard input.
+
+// Our application is event-driven because its
+// functionality is triggered by the user's interactions
+// with the buttons.
+
+// The browser waits for an event to occur and
+// executes the appropriate callback function.
+
+// Our application uses vanilla JavaScript,
+// meaning that we have implemented its functionality
+// without relying on external JavaScript libraries
+// or frameworks.
