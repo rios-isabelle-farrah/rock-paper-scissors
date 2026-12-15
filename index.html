@@ -1,4 +1,4 @@
-
+<!-- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,4 +17,240 @@
 
     <script src="script.js"></script>
 </body>
+</html> -->
+<!DOCTYPE html>
+
+<!-- DOCTYPE: Declares that the document uses HTML5. -->
+
+<html lang="en">
+
+<!-- html: The root element of the HTML document. -->
+<!-- lang="en": Specifies English as the document's language. -->
+
+<head>
+
+    <!-- head: Contains metadata and webpage configuration. -->
+
+    <meta charset="UTF-8">
+
+    <!-- charset: Specifies the character encoding used
+         to display letters, numbers, and symbols. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- viewport: Helps the webpage display correctly
+         on different screen sizes. -->
+
+    <!-- width=device-width: Matches the webpage width
+         to the device's screen width. -->
+
+    <!-- initial-scale=1.0: Sets the initial zoom to 100%. -->
+
+    <title>Rock Paper Scissors</title>
+
+    <!-- title: Displays the webpage name in the browser tab. -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- link: Connects an external resource to the HTML. -->
+
+    <!-- rel: Specifies the relationship between the HTML
+         document and the linked resource. -->
+
+    <!-- href: Specifies the location of the linked file. -->
+
+    <!-- PURPOSE: Connect our future CSS stylesheet. -->
+
+</head>
+
+<body>
+
+    <!-- body: Contains the visible content of the webpage. -->
+
+    <main id="game">
+
+        <!-- main: Contains the primary content of the webpage. -->
+
+        <!-- id: A unique identifier assigned to an HTML element. -->
+
+        <h1>Rock Paper Scissors</h1>
+
+        <!-- h1: The highest-level heading on the webpage. -->
+
+
+        <div id="scoreboard">
+
+            <!-- div: A container used to group HTML elements. -->
+
+            <h2>Scoreboard</h2>
+
+            <!-- h2: A second-level heading. -->
+
+            <p>Human: <span id="humanScore">0</span></p>
+            <p>Computer: <span id="computerScore">0</span></p>
+
+            <!-- p: Creates a paragraph. -->
+
+            <!-- span: An inline container used to isolate
+                 a specific portion of text. -->
+
+            <!-- Both scores initially display zero. -->
+
+            <!-- JavaScript will update the numbers inside
+                 the span elements as players earn points. -->
+
+            <!-- PURPOSE: Display the current score of
+                 both the human and computer players. -->
+
+        </div>
+
+
+        <div id="gameButtons">
+
+            <button class="choice">Rock</button>
+            <button class="choice">Paper</button>
+            <button class="choice">Scissors</button>
+
+            <!-- button: Creates a clickable HTML element. -->
+
+            <!-- class: An attribute used to group elements
+                 under a shared identifier. -->
+
+            <!-- Multiple elements can share the same class. -->
+
+            <!-- JavaScript selects all three buttons using
+                 document.querySelectorAll(".choice"). -->
+
+            <!-- JavaScript will attach event listeners
+                 to detect when each button is clicked. -->
+
+            <!-- JavaScript will eventually disable these
+                 buttons when either player reaches two points. -->
+
+            <!-- PURPOSE: Allow the human player to select
+                 Rock, Paper, or Scissors. -->
+
+        </div>
+
+
+        <div id="selections">
+
+            <p id="humanChoice"></p>
+            <p id="computerChoice"></p>
+
+            <!-- These paragraphs are initially empty because
+                 neither player has made a selection. -->
+
+            <!-- JavaScript will access these elements using
+                 document.getElementById(). -->
+
+            <!-- JavaScript will use textContent to update
+                 the text inside each paragraph. -->
+
+            <!-- PURPOSE: Display the choices made by
+                 the human and computer players. -->
+
+        </div>
+
+
+        <div id="announcements">
+
+            <p id="roundResult"></p>
+
+            <!-- PURPOSE: Display the outcome of each round. -->
+
+            <!-- Possible results:
+                 Human wins the round.
+                 Computer wins the round.
+                 It's a tie. -->
+
+
+            <h2 id="gameResult">Let's rumble!</h2>
+
+            <!-- This heading displays the initial game message. -->
+
+            <!-- JavaScript will update this heading when
+                 either player reaches two points. -->
+
+            <!-- The final winner will remain displayed
+                 until the reset button is clicked. -->
+
+            <!-- PURPOSE: Display the overall game status
+                 and announce the final winner. -->
+
+        </div>
+
+
+        <button id="resetButton">Reset Game</button>
+
+        <!-- This button has a unique ID rather than
+             sharing the class "choice". -->
+
+        <!-- JavaScript will attach a separate event
+             listener to this button. -->
+
+        <!-- The reset button will remain active even
+             after the three choice buttons are disabled. -->
+
+        <!-- Clicking reset will eventually:
+             Reset both scores to zero.
+             Clear both player selections.
+             Clear the round result.
+             Enable the three choice buttons.
+             Restore the "Let's rumble!" message. -->
+
+        <!-- PURPOSE: Allow the player to start a new game. -->
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+    <!-- script: Includes JavaScript in the HTML document. -->
+
+    <!-- src: Specifies the location of the JavaScript file. -->
+
+    <!-- The script element is placed at the bottom of
+         the body so that the HTML elements above it
+         are parsed before JavaScript executes. -->
+
+    <!-- PURPOSE: Connect the HTML structure to the
+         JavaScript functionality. -->
+
+</body>
 </html>
+
+<!-- STUDY NOTES:
+
+     HTML: HyperText Markup Language.
+     Provides the structure of a webpage.
+
+     CSS: Cascading Style Sheets.
+     Provides styling and visual presentation.
+
+     JavaScript:
+     Provides behavior, interactivity, and functionality.
+
+     Element:
+     An individual component of an HTML document.
+
+     Attribute:
+     Additional information or configuration provided
+     within an element's opening tag.
+
+     ID:
+     A unique identifier for an individual element.
+
+     Class:
+     A shared identifier that can be assigned to
+     multiple elements.
+
+     DOM: Document Object Model.
+     A representation of the HTML document as a tree
+     of objects that JavaScript can access and manipulate.
+
+     Comment:
+     Documentation that remains visible in the source
+     code but is not rendered on the webpage.
+
+-->
